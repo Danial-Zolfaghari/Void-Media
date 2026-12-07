@@ -1,0 +1,15 @@
+bin/
+obj/
+publish/
+publish-backup-*/
+publish-ready-*/
+.publish-*/
+.tools/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.pdb
+*.log
+*.tmp
