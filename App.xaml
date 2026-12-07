@@ -1,0 +1,13 @@
+<Application x:Class="VoidAudio.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Application.Resources>
+  <SolidColorBrush x:Key="BackgroundBrush" Color="#0B0D15"/>
+  <SolidColorBrush x:Key="PanelBrush" Color="#151826"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#9C7BFF"/>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#F7F6FC"/><Setter Property="Background" Value="#25283B"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="12,8"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.78"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#222638"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="12,10"/><Setter Property="CaretBrush" Value="#B29CFF"/></Style>
+  <Style TargetType="Slider"><Setter Property="Foreground" Value="#9C7BFF"/></Style>
+ </Application.Resources>
+</Application>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish-backup-*/**;.publish-*/**;publish/**;publish-updated/**;publish-ready-*/**;.tools/**</DefaultItemExcludes>
+    <ApplicationIcon>Assets/void.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>VOID.Audio</AssemblyName>
+    <RootNamespace>VoidAudio</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <VlcWindowsX64Enabled>true</VlcWindowsX64Enabled>
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
+  </PropertyGroup>
+<ItemGroup><Compile Remove="Tests\**\*.cs;Packaging\**\*.cs" /><Content Include="Assets\**\*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /><Resource Include="Assets\void.ico" /></ItemGroup>
+<ItemGroup><None Update="README.md;THIRD-PARTY-NOTICES.md;Licenses\**\*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Update="Native\plugins.dat" Link="libvlc\win-x64\plugins\plugins.dat" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup>
+  <PackageReference Include="LibVLCSharp" Version="3.10.1" />
+  <PackageReference Include="TagLibSharp" Version="2.3.0" />
+  <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
+</ItemGroup></Project>
+
+
+
+
+
