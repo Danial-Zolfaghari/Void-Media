@@ -55,6 +55,7 @@ public partial class MainWindow
     private void RestoreFromTray(){
         trayMenu?.Close();bool restore=!IsVisible||WindowState==WindowState.Minimized;Show();if(restore)WindowState=trayRestoreState;Activate();Focus();
     }
+    public void RestoreFromExternalActivation()=>RestoreFromTray();
     private bool quitPending;
     private async void QuitFromTray(){
         if(quitPending)return;quitPending=true;windowClosing=true;trayMenu?.Close();trayIcon?.Dispose();Hide();

@@ -5,7 +5,9 @@ using VoidAudio.Services;
 namespace VoidAudio;
 public partial class App : Application
 {
+    private const string ActivationEventName = "Local\\VOID.Audio.Activate";
     private Mutex? singleInstanceMutex;
+    private CancellationTokenSource? activationCancellation;
 
     private static void TraceStartup(string stage){
         string? path=Environment.GetEnvironmentVariable("VOID_STARTUP_TRACE");if(string.IsNullOrEmpty(path))return;
@@ -17,10 +19,24 @@ public partial class App : Application
         singleInstanceMutex = new Mutex(true, "Local\\VOID.Audio.SingleInstance", out bool createdNew);
         if (!createdNew)
         {
+            SignalExistingInstance();
             ActivateExistingInstance();
             Shutdown();
             return;
         }
+
+        activationCancellation = new CancellationTokenSource();
+        var activationToken = activationCancellation.Token;
+        _ = Task.Run(() =>
+        {
+            using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, ActivationEventName);
+            while (!activationToken.IsCancellationRequested)
+            {
+                if (!signal.WaitOne(500)) continue;
+                if (!activationToken.IsCancellationRequested)
+                    Dispatcher.BeginInvoke(new Action(() => (MainWindow as MainWindow)?.RestoreFromExternalActivation()));
+            }
+        }, activationToken);
 
         TraceStartup("managed startup");
         try {
@@ -36,6 +52,9 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         MediaEngine.ShutdownContext();
+        activationCancellation?.Cancel();
+        activationCancellation?.Dispose();
+        activationCancellation = null;
         try { singleInstanceMutex?.ReleaseMutex(); } catch (ApplicationException) { }
         singleInstanceMutex?.Dispose();
         singleInstanceMutex = null;
@@ -66,6 +85,16 @@ public partial class App : Application
         {
             // The second process still exits if Windows denies foreground activation.
         }
+    }
+
+    private static void SignalExistingInstance()
+    {
+        try
+        {
+            using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, ActivationEventName);
+            signal.Set();
+        }
+        catch { }
     }
 
     [DllImport("user32.dll")]
